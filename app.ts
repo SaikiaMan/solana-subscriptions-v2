@@ -6,10 +6,10 @@ import {
     Address
 } from '@solana/web3.js';
 const WSS_PROVIDER_URL = 'wss://proportionate-ultra-film.solana-mainnet.quiknode.pro/f095fb44f3d877e2ec94c57b37efef4d6cff9dbf/';
-const LAMPORTS_PER_SOL = 1_000_000_000;
-const PUMP_FUN_FEE_ACCOUNT = address("Gdaqp3ND6r3HVAWXpawkQU18EuQqwNxpaeeio8ASVAYd");
+const LAMPORTSPERSOL = 1_000_000_000;
+const PUMPFUNFEEACCOUNT = address("input the fee account");
 const lamportsToSolString = (lamports: number, includeUnit = true): string => {
-    const solAmount = lamports / LAMPORTS_PER_SOL;
+    const solAmount = lamports / LAMPORTSPERSOL;
     return `${solAmount.toLocaleString('en-US', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
@@ -45,13 +45,13 @@ async function trackAccount({ rpcSubscriptions, accountAddress, abortSignal }: T
     }
 }
 async function main() {
-    console.log(`💊 Tracking Pump.fun Fee Account: ${PUMP_FUN_FEE_ACCOUNT} 💊`);
+    console.log(`💊 Tracking Pump.fun Fee Account: ${PUMPFUNFEEACCOUNT} 💊`);
     const rpcSubscriptions = createSolanaRpcSubscriptions(WSS_PROVIDER_URL);
     const abortController = new AbortController();
     try {
         await trackAccount({
             rpcSubscriptions,
-            accountAddress: PUMP_FUN_FEE_ACCOUNT,
+            accountAddress: PUMPFUNFEEACCOUNT,
             abortSignal: abortController.signal
         });
     } catch (e) {
